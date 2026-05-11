@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
+import { useAuth } from '../context/AuthContext'
 import '../styles/App.css'
 
 function Header() {
   const { theme, toggleTheme } = useTheme()
+  const { isAuthenticated, logout } = useAuth()
 
   return (
     <header className="header">
@@ -18,6 +20,15 @@ function Header() {
         <Link to="/favourites" className="nav-link">
           Saved
         </Link>
+        {isAuthenticated ? (
+          <button onClick={logout} className="nav-link">
+            Logout
+          </button>
+        ) : (
+          <Link to="/signin" className="nav-link">
+            Sign In
+          </Link>
+        )}
         <button
           className="theme-toggle"
           onClick={toggleTheme}

@@ -199,6 +199,50 @@
   }
 }
 
+.signin-container {
+  max-width: 400px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+.signin-container h2 {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.signin-container form div {
+  margin-bottom: 1rem;
+}
+
+.signin-container label {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.signin-container input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.signin-container button {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.signin-container button:hover {
+  background-color: #1d4ed8;
+}
+
 .fav-btn {
   margin-top: 1rem;
   background: none;

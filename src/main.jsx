@@ -5,6 +5,7 @@ import './styles/index.css'
 
 import { ThemeProvider } from './context/ThemeContext'
 import { FavouritesProvider } from './context/FavouritesContext'
+import { AuthProvider } from './context/AuthContext'
 
 ReactDOM.createRoot(
   document.getElementById('root')
@@ -12,7 +13,9 @@ ReactDOM.createRoot(
   <React.StrictMode>
     <ThemeProvider>
       <FavouritesProvider>
-        <App />
+        <AuthProvider>
+          <App />
+        </AuthProvider>
       </FavouritesProvider>
     </ThemeProvider>
   </React.StrictMode>
