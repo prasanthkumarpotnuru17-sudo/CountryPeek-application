@@ -3,6 +3,7 @@ import Header from './components/Header'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 import CountryPage from './pages/CountryPage'
+import Favourites from './pages/Favourites'
 
 function App() {
   return (
@@ -20,7 +21,7 @@ function App() {
 
           <Route
             path="/favourites"
-            element={<div>Favourites Page</div>}
+            element={<Favourites />}
           />
 
           <Route path="*" element={<NotFound />} />
