@@ -35,43 +35,52 @@ function CountryCard({ country }) {
   }
 
   return (
-    <Link
-      to={`/country/${cca3}`}
-      className="card"
-    >
-      <img
-        src={flags?.svg}
-        alt={name?.common}
-        className="card__flag"
-      />
+    <article className="card">
+      <Link
+        to={`/country/${cca3}`}
+        className="card__link"
+      >
+        <img
+          src={flags?.svg}
+          alt={`Flag of ${name?.common}`}
+          className="card__flag"
+        />
 
-      <div className="card__body">
-        <h3>{name?.common}</h3>
+        <div className="card__body">
+          <h3 className="card__name">{name?.common}</h3>
 
-        <p>
-          <strong>Population:</strong>{' '}
-          {population?.toLocaleString()}
-        </p>
+          <p>
+            <strong>Population:</strong>{' '}
+            {population?.toLocaleString()}
+          </p>
 
-        <p>
-          <strong>Region:</strong> {region}
-        </p>
+          <p>
+            <strong>Region:</strong> {region}
+          </p>
 
-        <p>
-          <strong>Capital:</strong>{' '}
-          {capital?.[0]}
-        </p>
+          <p>
+            <strong>Capital:</strong>{' '}
+            {capital?.[0] ?? 'N/A'}
+          </p>
+        </div>
+      </Link>
 
-        <button
-          onClick={handleFavourite}
-          className={`fav-btn ${
-            isSaved ? 'fav-btn--saved' : ''
-          }`}
-        >
-          {isSaved ? '♥ Saved' : '♡ Save'}
-        </button>
-      </div>
-    </Link>
+      <button
+        type="button"
+        onClick={handleFavourite}
+        className={`fav-btn ${
+          isSaved ? 'fav-btn--saved' : ''
+        }`}
+        aria-label={
+          isSaved
+            ? `Remove ${name?.common} from favourites`
+            : `Save ${name?.common} to favourites`
+        }
+        aria-pressed={isSaved}
+      >
+        {isSaved ? '♥ Saved' : '♡ Save'}
+      </button>
+    </article>
   )
 }
 

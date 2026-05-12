@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>CountryPeek Redirect</title>
+    <meta http-equiv="refresh" content="0;url=/country-peek/" />
+    <script>
+      fetch('/country-peek/index.html')
+        .then((response) => response.text())
+        .then((html) => {
+          document.open();
+          document.write(html);
+          document.close();
+        })
+        .catch(() => {
+          window.location.replace('/country-peek/');
+        });
+    </script>
+  </head>
+  <body>
+    Redirecting...
+  </body>
+</html>

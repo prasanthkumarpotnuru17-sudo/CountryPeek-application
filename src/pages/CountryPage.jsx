@@ -38,9 +38,20 @@ function CountryPage() {
     ? Object.values(currencies).map((c) => c.name)
     : []
 
+  const capitalText = capital?.[0] ?? 'N/A'
+  const regionText = region ?? 'N/A'
+  const subregionText = subregion ?? 'N/A'
+  const languagesText = languageList.length
+    ? languageList.join(', ')
+    : 'N/A'
+  const currenciesText = currencyList.length
+    ? currencyList.join(', ')
+    : 'N/A'
+
   return (
     <div className="country-page">
       <button
+        type="button"
         className="back-btn"
         onClick={() => navigate(-1)}
       >
@@ -50,7 +61,7 @@ function CountryPage() {
       <div className="country-page__layout">
         <img
           src={flags?.svg}
-          alt={name?.common}
+          alt={`Flag of ${name?.common}`}
           className="country-page__flag"
         />
 
@@ -71,36 +82,33 @@ function CountryPage() {
               </p>
 
               <p>
-                <strong>Region:</strong> {region}
+                <strong>Region:</strong> {regionText}
               </p>
 
               <p>
-                <strong>Sub Region:</strong> {subregion}
+                <strong>Sub Region:</strong> {subregionText}
               </p>
 
               <p>
-                <strong>Capital:</strong>{' '}
-                {capital?.[0]}
+                <strong>Capital:</strong> {capitalText}
               </p>
             </div>
 
             <div>
               <p>
-                <strong>Languages:</strong>{' '}
-                {languageList.join(', ')}
+                <strong>Languages:</strong> {languagesText}
               </p>
 
               <p>
-                <strong>Currencies:</strong>{' '}
-                {currencyList.join(', ')}
+                <strong>Currencies:</strong> {currenciesText}
               </p>
             </div>
           </div>
 
-          {borders && borders.length > 0 && (
-            <div className="borders-section">
-              <h4>Border Countries:</h4>
+          <div className="borders-section">
+            <h4>Border Countries:</h4>
 
+            {borders && borders.length > 0 ? (
               <div className="borders-list">
                 {borders.map((border) => (
                   <span
@@ -111,8 +119,10 @@ function CountryPage() {
                   </span>
                 ))}
               </div>
-            </div>
-          )}
+            ) : (
+              <p>N/A</p>
+            )}
+          </div>
         </div>
       </div>
     </div>
